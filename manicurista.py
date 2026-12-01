@@ -28,3 +28,11 @@ class Manicurista:
         hora_inicio = fecha_hora.time()
         hora_fin = (fecha_hora + timedelta(minutes=duracion_minutos)).time()
         return hora_inicio >= self.__hora_inicio_turno and hora_fin <= self.__hora_fin_turno
+
+    def obtener_horario(self) -> str:
+        return (
+            f"Manicurista: {self.nombre_completo}\n"
+            f"Especialidad: {self.__especialidad}\n"
+            f"Horario: {self.__hora_inicio_turno.strftime('%H:%M')} "
+            f"a {self.__hora_fin_turno.strftime('%H:%M')}"
+        )
