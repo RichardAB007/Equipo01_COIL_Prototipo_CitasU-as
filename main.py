@@ -27,3 +27,36 @@ if cita2.confirmar():
     print(cita2.mostrar_resumen())
 else:
     print("No se pudo agendar la cita 2: fuera de horario o no disponible.")
+
+
+# CONSULTAR HORARIOS DE LAS MANICURISTAS
+print("\n--- HORARIOS DE ATENCIÓN ---")
+
+print(manicurista1.obtener_horario())
+print()
+print(manicurista2.obtener_horario())
+
+
+# VALIDAR EL MOTIVO DE LA CITA NO CONFIRMADA
+print("\n--- VALIDACIÓN DE CITA 2 ---")
+print(cita2.validar_reserva(datetime(2026, 11, 26, 17, 30)))
+
+# REPROGRAMAR UNA CITA
+print("\n--- REPROGRAMANDO CITA 2 ---")
+
+if cita2.reprogramar(datetime(2026, 11, 26, 15, 0)):
+    print("Cita reprogramada correctamente.")
+    print(cita2.mostrar_resumen())
+else:
+    print("No se pudo reprogramar la cita.")
+
+# CANCELAR UNA CITA
+print("\n--- CANCELANDO CITA 1 ---")
+cita1.cancelar()
+print("Estado de la cita 1:", cita1.obtener_estado())
+
+# CONSULTAR LOS ESTADOS FINALES
+print("\n--- ESTADO FINAL DE LAS RESERVAS ---")
+
+print("Cita 1:", cita1.obtener_estado())
+print("Cita 2:", cita2.obtener_estado())
